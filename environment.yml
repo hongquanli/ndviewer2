@@ -1,0 +1,15 @@
+# ndviewer2 conda environment
+name: ndviewer2
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11
+  - pip
+  - pyqt=5.15
+  - numpy>=1.20
+  - pip:
+    - tifffile>=2023.0.0
+    - lxml>=4.9.0
+    - ndv[qt]>=0.4.0
+    - qtpy>=2.0.0

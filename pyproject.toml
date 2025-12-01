@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ndviewer2"
+version = "0.1.0"
+description = "Standalone ND acquisition viewer for Squid microscopy data"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Cephla Lab"}
+]
+dependencies = [
+    "ndv[qt] @ git+https://github.com/pyapp-kit/ndv.git",
+    "tifffile>=2023.0.0",
+    "numpy>=1.20.0",
+    "qtpy>=2.0.0",
+    "PyQt5>=5.15.0",
+    "lxml>=4.9.0",
+    "dask[array]>=2023.0.0",
+    "imageio>=2.20.0",
+    "xarray>=2023.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=22.0.0",
+]
+
+[project.scripts]
+ndviewer2 = "ndviewer2.app:main"
+
+[tool.setuptools]
+packages = ["ndviewer2"]
